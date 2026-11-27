@@ -1,0 +1,14 @@
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	header -Server
+	@static path *.jpg *.svg *.pdf
+	header @static Cache-Control "public, max-age=86400"
+	file_server {
+		hide Dockerfile Caddyfile README.md
+	}
+}
